@@ -46,9 +46,12 @@ def test_apple_event_payload():
     payloads = list(parse_ics.extract_gcal_payloads(cal))
     assert len(payloads) == 1
     payload, uid = payloads[0]
-    assert uid == "EC9439B1-FF65-11D6-9973-003065F99D04"
-    assert payload["summary"] == "Appointment with Apple Support"
-    assert payload["location"] == "Telephone (4916097064381)"
-    assert payload["description"] == "Agreements & Coverage Agreement Purchase"
-    assert payload["start"] == {"dateTime": "2026-08-03T10:00:00+02:00"}
-    assert payload["end"] == {"dateTime": "2026-08-03T10:15:00+02:00"}
+    assert uid == "apple-timezone-regression@example.invalid"
+    assert payload["summary"] == "Example appointment"
+    assert payload["location"] == "Example location"
+    assert (
+        payload["description"]
+        == "Synthetic appointment for the legacy Apple time-zone regression."
+    )
+    assert payload["start"] == {"dateTime": "2026-08-10T10:00:00+02:00"}
+    assert payload["end"] == {"dateTime": "2026-08-10T10:15:00+02:00"}
